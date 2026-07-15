@@ -1,0 +1,27 @@
+name: CI Mentoria
+
+on: 
+  workflow_dispatch:
+
+jobs:
+    tests:
+      runs-on: ubuntu-latest
+      env:
+        API_BASE_URL: 'http://localhost:3000'
+        PORT: 4000
+
+      steps:
+        - name: Clone do Projeto
+          uses: actions/checkout@v4
+
+        - name: Instalando as dependências do projeto
+          run: npm install
+
+        - name: Iniciando o servidor de mocks
+          run: npm run mock-server &
+
+        - name: Iniciar o servidor de aplicacao
+          run: npm run server &
+
+        - name: Executando os testes do projeto
+          run: npx cypress run
