@@ -25,3 +25,10 @@ jobs:
 
         - name: Executando os testes do projeto
           run: npx cypress run
+
+        - name: Salvar relatório Mochawesome
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: cypress-report
+            path: cypress/reports

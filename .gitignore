@@ -1,4 +1,6 @@
 /node_modules
 package-lock.json
 .env
-/mochawesome-report
+cypress/screenshots
+cypress/videos
+cypress/reports
